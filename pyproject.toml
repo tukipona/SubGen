@@ -1,0 +1,43 @@
+[project]
+name = "subgen"
+version = "0.9.0"
+description = "High-quality subtitle generation tool based on VideoLingo, focused on speech recognition and translation"
+readme = "README.md"
+requires-python = ">=3.10, <3.13"
+license = { text = "Apache-2.0" }
+
+dependencies = [
+    "autocorrect-py>=2.14.0",
+    "json-repair>=0.50.1",
+    "librosa>=0.11.0",
+    "openai>=1.106.1",
+    "openpyxl>=3.1.5",
+    "pydub>=0.25.1",
+    "spacy>=3.8.7",
+    "spacy-curated-transformers>=0.3.1",
+    "spacy-pkuseg>=1.0.1",
+    "torch>=2.5.1",
+    "torchaudio>=2.5.1",
+    "whisperx",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+torchaudio = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+  { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+whisperx = { git = "https://github.com/jim60105/whisperX.git", rev = "update-requirements" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

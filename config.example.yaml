@@ -1,0 +1,109 @@
+## ======================== Basic Settings ======================== ##
+
+
+# API settings
+api:
+  key: ''
+  base_url: 'https://generativelanguage.googleapis.com/v1beta/openai/'
+  model: 'gemini-2.5-pro'
+  llm_support_json: false
+# *Number of LLM multi-threaded accesses, set to 1 if using local LLM
+max_workers: 4
+
+# Language settings, written into the prompt, can be described in natural language
+target_language: '简体中文'
+
+
+whisper:
+  # [large-v2", ""large-v3", "large-v3-turbo"]. Note: for zh model will force to use Belle/large-v3
+  model: 'large-v2'
+  # Whisper specified recognition language ISO 639-1
+  language: 'en'
+  detected_language: 'en'
+
+# Whether translation is enabled, if not enabled, only the original text will be used as the subtitle text
+translate: true
+
+
+## ======================== Advanced Settings ======================== ##
+
+
+subtitle:
+  # *Maximum length of each subtitle line in characters
+  max_length: 75
+  # *Translated subtitles are slightly larger than source subtitles, affecting the reference length for subtitle splitting
+  target_multiplier: 1.2
+
+# *Summary length, set low to 2k if using local LLM
+summary_length: 8000
+
+# *Maximum number of words for the first rough cut, below 18 will cut too finely affecting translation, above 22 is too long and will make subsequent subtitle splitting difficult to align
+max_split_length: 20
+
+# *Whether to reflect the translation result in the original text
+reflect_translate: true
+
+# *Whether to pause after extracting professional terms and before translation, allowing users to manually adjust the terminology table output\log\terminology.json
+pause_before_translate: false
+
+# *Whether to organize and move output files to archive directory after subtitle generation
+clean_up: false
+
+
+## ======================== Additional settings ======================== ##
+
+
+# Model directory
+model_dir: './models'
+
+# Supported upload video formats
+allowed_video_formats:
+- 'mp4'
+- 'mov'
+- 'avi'
+- 'mkv'
+- 'flv'
+- 'wmv'
+- 'webm'
+
+allowed_audio_formats:
+- 'wav'
+- 'mp3'
+- 'flac'
+- 'm4a'
+
+# Alignment models
+alignment_model_map:
+  en: 'WAV2VEC2_ASR_LARGE_LV60K_960H'
+  fr: 'VOXPOPULI_ASR_BASE_10K_FR'
+  es: 'VOXPOPULI_ASR_BASE_10K_ES'
+  de: 'VOXPOPULI_ASR_BASE_10K_DE'
+  it: 'VOXPOPULI_ASR_BASE_10K_IT'
+  ru: 'jonatasgrosman/wav2vec2-large-xlsr-53-russian'
+  zh: 'jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn'
+  ja: 'jonatasgrosman/wav2vec2-large-xlsr-53-japanese'
+
+# Spacy models
+spacy_model_map:
+  en: 'en_core_web_trf'
+  fr: 'fr_core_news_md'
+  es: 'es_core_news_md'
+  de: 'de_core_news_md'
+  it: 'it_core_news_md'
+  ru: 'ru_core_news_md'
+  zh: 'zh_core_web_md'
+  ja: 'ja_core_news_md'
+
+# Languages that use space as separator
+language_split_with_space:
+- 'en'
+- 'fr'
+- 'es'
+- 'de'
+- 'it'
+- 'ru'
+
+# Languages that do not use space as separator
+language_split_without_space:
+- 'zh'
+- 'ja'
